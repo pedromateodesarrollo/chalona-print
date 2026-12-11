@@ -202,8 +202,15 @@ class HubAgentes {
           identical(_conectados[agente]!._ws, ws)) {
         _conectados.remove(agente);
       }
-      await _marcaDesconectado(agente);
-      log.info('ws', 'agente $agente desconectado');
+      // Si el agente ya volvió por otra conexión (la nueva cierra a la vieja
+      // al saludar), el cierre de la vieja no lo marca desconectado: quedaba
+      // «desconectado» en la base aunque estaba vivo e imprimiendo.
+      if (_conectados[agente] == null) {
+        await _marcaDesconectado(agente);
+        log.info('ws', 'agente $agente desconectado');
+      } else {
+        log.info('ws', 'agente $agente: cerró una conexión vieja (sigue conectado)');
+      }
     }
   }
 

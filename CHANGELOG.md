@@ -48,6 +48,11 @@ protocolo del WebSocket va aparte y se documenta en `docs/protocolo-ws.md`.
 
 ### Hub
 
+* **Un agente que se reconecta ya no queda «desconectado» en la base.** Al
+  saludar, la conexión nueva cierra a la vieja, y el cierre de la vieja lo
+  marcaba desconectado después de que la nueva lo marcó conectado: el panel lo
+  mostraba apagado aunque imprimía. Ahora solo lo marca si no quedó otra
+  conexión viva.
 * **Correo de salida por organización** (migración 0005): una cuenta SMTP
   propia —TLS en el 465, STARTTLS en el 587 o sin cifrar en una red propia—
   con `GET`/`PUT /v1/org/correo` y `POST /v1/org/correo/prueba`, solo para
